@@ -1,0 +1,32 @@
+name: Run on 'static-validation' commit
+
+on:
+  pull_request:
+
+jobs:
+  naming-validation:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Validate Naming Rules
+        run: |
+          python scripts/python/static-validate.py
+
+  code-analyzer-validation:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Salesforce CLI
+        run: |
+          npm install --global @salesforce/cli
